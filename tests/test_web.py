@@ -223,6 +223,7 @@ def test_real_session_expiry_refuses_post_and_requires_sign_in_then_retry(
     async def authorize(request, callback, **kwargs):
         assert callback == ORIGIN + "/connections/callback"
         assert kwargs == {}  # Ordinary login allows an existing provider session.
+        request.session[f"_state_{auth.client.name}_test-state"] = {"data": {}}
         return Response(status_code=200)
 
     async def token(request, **kwargs):
@@ -235,7 +236,7 @@ def test_real_session_expiry_refuses_post_and_requires_sign_in_then_retry(
     monkeypatch.setattr(auth.client, "authorize_redirect", authorize)
     monkeypatch.setattr(auth.client, "authorize_access_token", token)
     assert client.get("/connections/login").status_code == 200
-    callback = client.get("/connections/callback")
+    callback = client.get("/connections/callback?state=test-state")
     assert callback.status_code == 303
     assert callback.headers["location"] == "/connections/"
     assert (people.read("alice"), people.read("bob")) == before

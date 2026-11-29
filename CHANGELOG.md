@@ -3,6 +3,17 @@
 All notable changes are recorded here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.7.2] - 2026-11-29
+
+### Fixed
+
+- Widen `web` and `dev` optional dependencies to allow `signin-window[oidc]>=0.13.0,<0.18` (12-hour browser sessions and OIDC Back-Channel Logout) and update `test_web.py` for per-state pending login tracking.
+
+### Upgrade
+
+- Action required: None.
+- Rollback: compatible with 1.7.1.
+
 ## [1.7.1] - 2026-11-27
 
 ### Changed
