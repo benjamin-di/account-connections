@@ -331,7 +331,7 @@ def routes(
         failed: tuple[dict[str, str], frozenset[str], str, int] | None = None,
     ) -> Response:
         if auth.identity(request) is None:
-            return RedirectResponse(prefix + "/login", status_code=303, headers=HEADERS)
+            return RedirectResponse(prefix + "/login?automatic=1", status_code=303, headers=HEADERS)
         found = actor(request, first_contact=True)
         if found is None:
             return auth.refused(request)

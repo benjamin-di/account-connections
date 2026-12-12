@@ -210,7 +210,7 @@ def test_real_session_expiry_refuses_post_and_requires_sign_in_then_retry(
     assert "form-action 'self'" in response.headers["content-security-policy"]
     visit = client.get("/connections/")
     assert visit.status_code == 303
-    assert visit.headers["location"] == "/connections/login"
+    assert visit.headers["location"] == "/connections/login?automatic=1"
 
     async def metadata():
         return {
@@ -813,7 +813,7 @@ def test_mount_path_keeps_route_matching_and_external_links_separate(web):
     assert 'action="/example/connections/choose"' in response.text
     response = client.get("/example/connections/", follow_redirects=False)
     assert response.status_code == 303
-    assert response.headers["location"] == "/example/connections/login"
+    assert response.headers["location"] == "/example/connections/login?automatic=1"
 
 
 def test_home_uses_one_accessible_styled_shell(web):
@@ -1027,7 +1027,7 @@ def test_build_identity_does_not_wrap_authentication_or_provider_responses(web, 
         "/workspace/accounts/", headers={"x-session": "expired"}, follow_redirects=False
     )
     assert redirect.status_code == 303
-    assert redirect.headers["location"] == "/workspace/accounts/login"
+    assert redirect.headers["location"] == "/workspace/accounts/login?automatic=1"
     refused = client.post("/workspace/accounts/connect", headers={"origin": "null"})
     assert refused.status_code == 403 and refused.text == "Request refused"
     provider = client.post("/workspace/accounts/connect", data={"namespace": "example"})
@@ -1296,7 +1296,7 @@ def test_sign_out_form_renders_only_when_auth_exposes_logout(ordinary_session, w
     assert "signed out" in signed_out.text.lower()
     after = client.get("/connections/")
     assert after.status_code == 303
-    assert after.headers["location"] == "/connections/login"
+    assert after.headers["location"] == "/connections/login?automatic=1"
 
 
 def test_sign_out_form_uses_mount_path_and_plural_copy(tmp_path):
