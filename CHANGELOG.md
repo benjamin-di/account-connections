@@ -3,6 +3,17 @@
 All notable changes are recorded here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.7.4] - 2026-12-22
+
+### Fixed
+
+- The `web` extra accepts signin-window 1.x beside 0.13 and later.
+
+### Upgrade
+
+- Action required: None.
+- Rollback: compatible with 1.7.3 for applications that stay on signin-window below 0.22.
+
 ## [1.7.3] - 2026-12-12
 
 ### Fixed
